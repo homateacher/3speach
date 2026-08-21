@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1학년 3분 스피치 발표 계획서</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --border: #e2e8f0;
+      --guide-bg: #dbeafe;
+      --guide-text: #1e40af;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--card);
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+    h1 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .subtitle {
+      text-align: center;
+      color: #64748b;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+    .hint {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      box-sizing: border-box;
+      transition: border-color 0.2s;
+    }
+    input[type="text"]:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+    .row {
+      display: flex;
+      gap: 12px;
+    }
+    .row .form-group {
+      flex: 1;
+    }
+    .guide-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+      margin-bottom: 12px;
+    }
+    .btn-guide {
+      background-color: var(--guide-bg);
+      color: var(--guide-text);
+      border: 1px solid #bfdbfe;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-guide:hover {
+      background-color: #bfdbfe;
+    }
+    .guide-box {
+      display: none;
+      background-color: #f1f5f9;
+      border-left: 4px solid var(--primary);
+      padding: 16px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+    .guide-box h4 {
+      margin: 0 0 8px 0;
+      color: var(--primary);
+    }
+    .guide-box ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .guide-box li {
+      margin-bottom: 6px;
+    }
+    .btn-submit {
+      width: 100%;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    .btn-submit:hover {
+      background-color: var(--primary-hover);
+    }
+    #result-area {
+      margin-top: 24px;
+      display: none;
+      padding: 20px;
+      background-color: #f1f5f9;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    #result-text {
+      white-space: pre-wrap;
+      font-family: monospace;
+      font-size: 0.9rem;
+      background: #fff;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      max-height: 250px;
+      overflow-y: auto;
+    }
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .btn-secondary {
+      background-color: #64748b;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      flex: 1;
+    }
+    .btn-secondary:hover {
+      background-color: #475569;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🎤 1학년 3분 스피치 발표 계획서</h1>
+  <p class="subtitle">나의 관심사를 친구들에게 멋지게 소개해봅시다!</p>
+
+  <form id="speech-form">
+    <!-- 학급, 학번, 이름 입력 -->
+    <div class="row">
+      <div class="form-group" style="flex: 0.8;">
+        <label for="student-class">학급</label>
+        <input type="text" id="student-class" required>
+      </div>
+      <div class="form-group" style="flex: 0.8;">
+        <label for="student-num">번호</label>
+        <input type="text" id="student-num" required>
+      </div>
+      <div class="form-group" style="flex: 1.2;">
+        <label for="student-name">이름</label>
+        <input type="text" id="student-name" required>
+      </div>
+    </div>
+
+    <!-- 1번: 관심사 -->
+    <div class="form-group">
+      <label for="user-interest">1. 나의 핵심 관심사 분야</label>
+      <div class="hint">평소 흥미 있는 분야나 즐겨하는 활동을 적어주세요. (예: 스포츠, 인공지능, 미술, 음악, 요리 등)</div>
+      <input type="text" id="user-interest" required>
+    </div>
+
+    <!-- 2번: 발표 주제 및 이유 -->
+    <div class="form-group">
+      <label for="speech-topic">2. 3분 스피치 발표 주제 및 선정 이유</label>
+      <div class="hint">친구들에게 들려주고 싶은 구체적인 주제와 선정한 이유를 적어주세요.</div>
+      <textarea id="speech-topic" required></textarea>
+    </div>
+
+    <!-- 3번: 발표 방식 -->
+    <div class="form-group" style="margin-bottom: 8px;">
+      <label for="speech-method">3. 희망하는 발표 진행 방식</label>
+      <select id="speech-method" required>
+        <option value="">선택해주세요</option>
+        <option value="PPT/슬라이드 활용 발표">PPT / 카드뉴스 슬라이드 활용 발표</option>
+        <option value="시각자료(포스터/실물) 활용 발표">시각자료(포스터/실물/작품) 활용 발표</option>
+        <option value="구두 발표 (대본 중심)">구두 발표 (스피치/대본 중심)</option>
+        <option value="시연 및 퍼포먼스 발표">시연 및 짧은 퍼포먼스 발표</option>
+        <option value="기타 창의적 방식">기타 창의적 방식</option>
+      </select>
+    </div>
+
+    <!-- 3번 밑 가이드 버튼들 (2개로 변경) -->
+    <div class="guide-buttons">
+      <button type="button" class="btn-guide" onclick="toggleGuide('topic-guide')">💡 주제 잡는 팁</button>
+      <button type="button" class="btn-guide" onclick="toggleGuide('structure-guide')">🎤 3분 구성 팁</button>
+    </div>
+
+    <!-- 가이드 내용 상자들 -->
+    <div id="topic-guide" class="guide-box">
+      <h4>💡 관심사를 좋은 발표 주제로 만드는 법</h4>
+      <ul>
+        <li><b>나만의 경험 더하기:</b> 단순히 지식을 전달하기보다 '내가 이 분야에 빠지게 된 계기'를 담아보세요.</li>
+        <li><b>질문으로 시작하기:</b> "여러분은 OO에 대해 생각해 보신 적이 있나요?"처럼 학우들의 호기심을 끌어보세요.</li>
+        <li><b>범위 줄이기:</b> 너무 넓은 주제보다는 3분 안에 전달할 수 있는 한 가지 핵심 메시지에 집중해보세요.</li>
+      </ul>
+    </div>
+
+    <div id="structure-guide" class="guide-box">
+      <h4>🎤 3분 스피치 시간 배분 가이드 (3단계)</h4>
+      <ul>
+        <li><b>서론 (30초):</b> 인사, 학번/이름, 발표 주제 소개 및 주의 끌기</li>
+        <li><b>본론 (2분):</b> 핵심 이야기 2~3가지 (경험, 지식, 전달하고 싶은 메시지)</li>
+        <li><b>결론 (30초):</b> 핵심 요약, 발표를 준비하며 느낀 점, 마무리 인사</li>
+      </ul>
+    </div>
+
+    <!-- 4번: 주요 발표 내용 요약 -->
+    <div class="form-group">
+      <label for="speech-content">4. 발표할 주요 내용 개요 (말하고 싶은 핵심 내용)</label>
+      <div class="hint">서론-본론-결론에 들어갈 핵심 내용을 간단히 정리해 보세요.</div>
+      <textarea id="speech-content" required></textarea>
+    </div>
+
+    <!-- 5번: 필요한 준비물 -->
+    <div class="form-group">
+      <label for="speech-prep">5. 발표를 위해 필요한 준비물 및 제출 예정 자료</label>
+      <input type="text" id="speech-prep" required>
+    </div>
+
+    <button type="button" class="btn-submit" onclick="generateSummary()">계획서 완성 및 제출 준비</button>
+  </form>
+
+  <div id="result-area">
+    <h3>📋 제출용 발표 계획서 요약본</h3>
+    <p class="hint">아래 내용을 복사하여 선생님께 제출(클래스룸/카카오톡 등)하세요.</p>
+    <div id="result-text"></div>
+    <div class="btn-group">
+      <button type="button" class="btn-submit" style="flex:1;" onclick="copyText()">복사하기</button>
+      <button type="button" class="btn-secondary" onclick="resetForm()">다시 작성</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function toggleGuide(id) {
+    const target = document.getElementById(id);
+    const allGuides = document.querySelectorAll('.guide-box');
+    
+    allGuides.forEach(guide => {
+      if (guide.id !== id) guide.style.display = 'none';
+    });
+
+    if (target.style.display === 'block') {
+      target.style.display = 'none';
+    } else {
+      target.style.display = 'block';
+    }
+  }
+
+  function generateSummary() {
+    const sClass = document.getElementById('student-class').value.trim();
+    const num = document.getElementById('student-num').value.trim();
+    const name = document.getElementById('student-name').value.trim();
+    const interest = document.getElementById('user-interest').value.trim();
+    const topic = document.getElementById('speech-topic').value.trim();
+    const method = document.getElementById('speech-method').value;
+    const content = document.getElementById('speech-content').value.trim();
+    const prep = document.getElementById('speech-prep').value.trim();
+
+    if (!sClass || !num || !name || !interest || !topic || !method || !content || !prep) {
+      alert('모든 항목을 작성해 주세요.');
+      return;
+    }
+
+    const summary = `[1학년 3분 스피치 발표 계획서]
+
+■ 인적사항: ${sClass} ${num}번 ${name}
+■ 핵심 관심사: ${interest}
+
+1. 발표 주제 및 이유:
+${topic}
+
+2. 발표 진행 방식: ${method}
+
+3. 주요 발표 내용 개요:
+${content}
+
+4. 필요 준비물/자료: ${prep}`;
+
+    document.getElementById('result-text').innerText = summary;
+    document.getElementById('result-area').style.display = 'block';
+    document.getElementById('result-area').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function copyText() {
+    const text = document.getElementById('result-text').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      alert('클립보드에 복사되었습니다! 선생님께 전달해 주세요.');
+    }).catch(err => {
+      alert('복사에 실패했습니다. 직접 드래그하여 복사해 주세요.');
+    });
+  }
+
+  function resetForm() {
+    document.getElementById('result-area').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
